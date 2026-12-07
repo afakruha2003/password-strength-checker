@@ -62,7 +62,7 @@ def test_supports_color_false_for_no_color_and_non_tty(monkeypatch):
 def test_menu_and_about_contents():
     menu = terminal.format_main_menu()
     for item in ("1. Check Password Strength", "2. Password Security Guide",
-                 "3. About the Project", "4. Exit"):
+                 "3. About the Project", "4. Hashing Demonstration", "5. Exit"):
         assert item in menu
     about = terminal.format_about()
     assert "Software Security and Cryptography" in about
