@@ -83,7 +83,8 @@ def format_main_menu() -> str:
         "1. Check Password Strength",
         "2. Password Security Guide",
         "3. About the Project",
-        "4. Exit",
+        "4. Hashing Demonstration",
+        "5. Exit",
         "",
         separator("="),
     ])
@@ -238,9 +239,9 @@ def format_about() -> str:
         "                 dataclasses), pytest for testing, Git and GitHub",
         "",
         "Team members:",
-        "  Member 1:   - analysis and scoring",
-        "  Member 2:   - terminal interface and application flow",
-        "  Member 3:   - validation, suggestions, and testing",
+        "  Member 1: [add name]  - analysis and scoring",
+        "  Member 2: [add name]  - terminal interface and application flow",
+        "  Member 3: [add name]  - validation, suggestions, and testing",
         separator("="),
     ])
 
