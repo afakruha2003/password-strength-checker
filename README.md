@@ -155,3 +155,5 @@ The full report also lists every rule with PASS/FAIL, a score breakdown, and sug
 - Caseless scripts (for example Chinese characters) count toward length and uniqueness but not toward the four character categories.
 - Passwords longer than 128 characters are rejected.
 
+
+
