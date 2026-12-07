@@ -9,6 +9,7 @@ import getpass
 import sys
 
 from core.analyzer import AnalysisResult, analyze_password
+from core.hash_demo import build_demo_report
 from core.scorer import ScoreResult, calculate_score
 from core.suggestions import generate_suggestions, generate_warnings
 from utils import terminal
@@ -19,11 +20,10 @@ from utils.validators import (
     validate_yes_no,
 )
 
-MENU_OPTIONS = ("1", "2", "3", "4")
+MENU_OPTIONS = ("1", "2", "3", "4", "5")
 
 
-def evaluate_password(password: str) -> tuple[AnalysisResult, ScoreResult,
-                                              list[str], list[str]]:
+def evaluate_password(password: str) -> tuple[AnalysisResult, ScoreResult,list[str], list[str]]:
     """Validate, analyze, score, and generate advice for one password.
 
     The returned objects contain no password text.
@@ -79,6 +79,22 @@ def check_password_flow() -> None:
             return
 
 
+def hashing_demo_flow() -> None:
+    """Menu option 4: show how a password would be hashed for storage."""
+    password = _read_password()
+    if password is None:
+        return
+    try:
+        validate_password(password)
+        print(build_demo_report(password))
+    except ValidationError as error:
+        print(terminal.format_error(str(error)))
+    except Exception:  # noqa: BLE001 - never expose the password
+        print(terminal.format_error("An unexpected error occurred while hashing."))
+    finally:
+        password = ""
+
+
 def run_menu_loop() -> None:
     """Show the main menu until the user chooses Exit."""
     while True:
@@ -99,6 +115,8 @@ def run_menu_loop() -> None:
             print(terminal.format_guide())
         elif choice == "3":
             print(terminal.format_about())
+        elif choice == "4":
+            hashing_demo_flow()
         else:
             break
     print(terminal.format_goodbye())
