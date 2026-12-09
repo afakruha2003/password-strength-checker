@@ -3,9 +3,6 @@
 A command-line password security application written in Python.
 It measures password strength, shows which security rules pass or fail, and provides improvement suggestions.
 
-> **AI disclosure:** This README and parts of the project development process were created with the help of AI-powered tools.
-> Code and README content should be run and verified as part of the project workflow.
-
 ## Features
 
 - Hidden password entry using `getpass`
