@@ -240,9 +240,9 @@ def format_about() -> str:
         "                 dataclasses), pytest for testing, Git and GitHub",
         "",
         "Team members:",
-        "  Member 1: [add name]  - analysis and scoring",
-        "  Member 2: [add name]  - terminal interface and application flow",
-        "  Member 3: [add name]  - validation, suggestions, and testing",
+        "  Member 1: Ruha - analysis and scoring",
+        "  Member 2: Sara - terminal interface and application flow",
+        "  Member 3: Yagmur - validation, suggestions, hashing demo, and testing",
         separator("="),
     ])
 
