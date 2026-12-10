@@ -66,7 +66,8 @@ def test_menu_and_about_contents():
         assert item in menu
     about = terminal.format_about()
     assert "Software Security and Cryptography" in about
-    assert "[add name]" in about
+    for member in ("Member 1: Ruha", "Member 2: Sara", "Member 3: Yagmur"):
+        assert member in about
 
 
 def test_guide_explains_hashing_difference():
