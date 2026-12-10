@@ -19,9 +19,14 @@ def test_tc01_empty_password_is_rejected_with_clear_message():
         validate_password("")
 
 
-def test_tc15_whitespace_only_password_is_accepted_for_analysis():
-    """TC-15: whitespace is valid input; the analyzer reports it as weak."""
-    validate_password("   ")
+@pytest.mark.parametrize("password", ["   ", " \t "])
+def test_tc15_whitespace_only_password_is_rejected(password):
+    with pytest.raises(ValidationError, match="cannot be empty"):
+        validate_password(password)
+
+
+def test_password_with_internal_spaces_is_accepted():
+    validate_password("river garden")
 
 
 def test_unicode_and_special_characters_are_accepted():

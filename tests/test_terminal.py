@@ -66,13 +66,15 @@ def test_menu_and_about_contents():
         assert item in menu
     about = terminal.format_about()
     assert "Software Security and Cryptography" in about
-    assert "[add name]" in about
+    for member in ("Member 1: Ruha", "Member 2: Sara", "Member 3: Yagmur"):
+        assert member in about
 
 
 def test_guide_explains_hashing_difference():
     guide = terminal.format_guide()
     assert "Argon2id" in guide and "bcrypt" in guide
-    assert "does not hash" in guide
+    assert "Option 1 evaluates password strength" in guide
+    assert "Option 4 demonstrates salted PBKDF2-HMAC-SHA256" in guide
 
 
 def test_output_is_plain_ascii():

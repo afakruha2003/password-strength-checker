@@ -21,7 +21,7 @@ def validate_password(password: object) -> None:
     """
     if not isinstance(password, str):
         raise ValidationError("Password input must be text.")
-    if password == "":
+    if not password.strip():
         raise ValidationError(
             "Password cannot be empty. Please enter at least one character.")
     if len(password) > MAX_PASSWORD_LENGTH:

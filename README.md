@@ -71,6 +71,7 @@ LICENSE
 - Penalties for common passwords, sequences, repeated characters, and predictable patterns
 - Passwords shorter than 8 characters are capped at 24 points
 - Passwords shorter than 10 characters are capped at 49 points
+- Passwords of 10 or 11 characters are capped at 69 points (Medium)
 
 The score is a heuristic estimate, not a guarantee of real-world password security.
 

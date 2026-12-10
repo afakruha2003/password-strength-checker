@@ -216,11 +216,12 @@ def format_guide() -> str:
         "- Change a password if you suspect it has been exposed.",
         "",
         section("STRENGTH CHECKING vs. PASSWORD HASHING"),
-        "This tool EVALUATES how strong a password looks. It does not hash,",
-        "store, or verify passwords. Hashing is a different task: secure",
-        "systems store only a salted hash of each password, produced by a",
-        "dedicated password-hashing algorithm such as Argon2id, scrypt, or",
-        "bcrypt. A strength score is not a hash and not a security proof.",
+        "Option 1 evaluates password strength and gives suggestions.",
+        "Option 4 demonstrates salted PBKDF2-HMAC-SHA256 and compares it",
+        "with plain SHA-256 using a sample password.",
+        "Password storage systems use dedicated algorithms such as Argon2id,",
+        "scrypt, or bcrypt.",
+        "A strength score estimates how well a password meets the rules.",
         separator("="),
     ])
 
@@ -239,9 +240,9 @@ def format_about() -> str:
         "                 dataclasses), pytest for testing, Git and GitHub",
         "",
         "Team members:",
-        "  Member 1: [add name]  - analysis and scoring",
-        "  Member 2: [add name]  - terminal interface and application flow",
-        "  Member 3: [add name]  - validation, suggestions, and testing",
+        "  Member 1: Ruha - analysis and scoring",
+        "  Member 2: Sara - terminal interface and application flow",
+        "  Member 3: Yagmur - validation, suggestions, hashing demo, and testing",
         separator("="),
     ])
 

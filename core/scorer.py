@@ -12,6 +12,7 @@ SCORING FORMULA (all values are heuristics, not cryptographic measurements)
 
   Caps               shorter than 8 characters  -> score at most 24 (Very Weak)
                      shorter than 10 characters -> score at most 49 (Weak)
+                     below the recommended length -> score at most 69 (Medium)
                      common password            -> score at most 20 (Very Weak)
 
 The final score is limited to the range 0-100. A high score does NOT guarantee
@@ -22,7 +23,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from core.analyzer import AnalysisResult
+from core.analyzer import MIN_LENGTH, AnalysisResult
 
 POINTS_PER_CHARACTER = 2.5
 MAX_COUNTED_CHARACTERS = 20
@@ -36,6 +37,7 @@ PENALTY_PREDICTABLE = 15
 
 CAP_UNDER_8 = 24
 CAP_UNDER_10 = 49
+CAP_BELOW_MIN_LENGTH = 69
 CAP_COMMON = 20
 
 # (highest score in the band, category name)
@@ -109,6 +111,9 @@ def calculate_score(analysis: AnalysisResult) -> ScoreResult:
         cap, reason = CAP_UNDER_8, "Cap: shorter than 8 characters"
     elif analysis.length < 10:
         cap, reason = CAP_UNDER_10, "Cap: shorter than 10 characters"
+    elif analysis.length < MIN_LENGTH:
+        cap = CAP_BELOW_MIN_LENGTH
+        reason = f"Cap: shorter than {MIN_LENGTH} characters"
     if analysis.is_common and (cap is None or CAP_COMMON < cap):
         cap, reason = CAP_COMMON, "Cap: common password"
     if cap is not None and total > cap:
