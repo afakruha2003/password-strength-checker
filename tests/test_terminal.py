@@ -72,7 +72,8 @@ def test_menu_and_about_contents():
 def test_guide_explains_hashing_difference():
     guide = terminal.format_guide()
     assert "Argon2id" in guide and "bcrypt" in guide
-    assert "does not hash" in guide
+    assert "Option 1 evaluates password strength" in guide
+    assert "Option 4 demonstrates salted PBKDF2-HMAC-SHA256" in guide
 
 
 def test_output_is_plain_ascii():

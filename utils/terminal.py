@@ -216,11 +216,10 @@ def format_guide() -> str:
         "- Change a password if you suspect it has been exposed.",
         "",
         section("STRENGTH CHECKING vs. PASSWORD HASHING"),
-        "This tool EVALUATES how strong a password looks. It does not hash,",
-        "store, or verify passwords. Hashing is a different task: secure",
-        "systems store only a salted hash of each password, produced by a",
-        "dedicated password-hashing algorithm such as Argon2id, scrypt, or",
-        "bcrypt. A strength score is not a hash and not a security proof.",
+        "Option 1 evaluates password strength and gives suggestions.",
+        "Option 4 demonstrates salted PBKDF2-HMAC-SHA256 and compares it",
+        "with plain SHA-256 using a sample password.",
+        "A strength score estimates how well a password meets the rules.",
         separator("="),
     ])
 

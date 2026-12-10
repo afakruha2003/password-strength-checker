@@ -50,9 +50,20 @@ def test_tc11_penalties_for_repeated_and_predictable_text():
     assert "Penalty: predictable pattern" in labels
 
 
-def test_medium_and_strong_examples():
-    assert score_of("Tr0ub4dor&3").category == "Strong"
+def test_weak_example():
     assert score_of("abcdefgh").category == "Weak"
+
+
+@pytest.mark.parametrize("password", ["Tr0ub4dor&", "Tr0ub4dor&3"])
+def test_password_below_recommended_length_cannot_exceed_medium(password):
+    result = score_of(password)
+    assert result.score == 69
+    assert result.category == "Medium"
+
+
+def test_password_at_recommended_length_can_be_strong():
+    result = score_of("Tr0ub4dor&3!")
+    assert result.category == "Strong"
 
 
 def test_short_password_with_all_character_types_is_capped():
