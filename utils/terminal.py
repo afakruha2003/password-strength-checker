@@ -219,6 +219,8 @@ def format_guide() -> str:
         "Option 1 evaluates password strength and gives suggestions.",
         "Option 4 demonstrates salted PBKDF2-HMAC-SHA256 and compares it",
         "with plain SHA-256 using a sample password.",
+        "Password storage systems use dedicated algorithms such as Argon2id,",
+        "scrypt, or bcrypt.",
         "A strength score estimates how well a password meets the rules.",
         separator("="),
     ])
