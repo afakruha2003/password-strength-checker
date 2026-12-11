@@ -61,9 +61,11 @@ def test_supports_color_false_for_no_color_and_non_tty(monkeypatch):
 
 def test_menu_and_about_contents():
     menu = terminal.format_main_menu()
-    for item in ("1. Check Password Strength", "2. Password Security Guide",
-                 "3. About the Project", "4. Hashing Demonstration", "5. Exit"):
+    for item in ("1. Check Password Strength and Run Hashing Demo",
+                 "2. Password Security Guide",
+                 "3. About the Project", "4. Exit"):
         assert item in menu
+    assert "Hashing Demonstration" not in menu
     about = terminal.format_about()
     assert "Software Security and Cryptography" in about
     for member in ("Member 1: Ruha", "Member 2: Sara", "Member 3: Yagmur"):
@@ -74,7 +76,8 @@ def test_guide_explains_hashing_difference():
     guide = terminal.format_guide()
     assert "Argon2id" in guide and "bcrypt" in guide
     assert "Option 1 evaluates password strength" in guide
-    assert "Option 4 demonstrates salted PBKDF2-HMAC-SHA256" in guide
+    assert "hashing demonstration on the same" in guide
+    assert "PBKDF2-HMAC-SHA256" in guide
 
 
 def test_output_is_plain_ascii():

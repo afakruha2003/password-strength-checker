@@ -45,8 +45,8 @@ def test_result_does_not_contain_password():
     assert isinstance(result, HashResult)
 
 
-def test_demo_menu_never_prints_password(capsys):
-    with patch("builtins.input", side_effect=["4", "5"]), \
+def test_demo_after_strength_check_never_prints_password(capsys):
+    with patch("builtins.input", side_effect=["1", "y", "n", "4"]), \
             patch("getpass.getpass", side_effect=[SECRET]):
         main.main()
     captured = capsys.readouterr()
@@ -54,8 +54,10 @@ def test_demo_menu_never_prints_password(capsys):
     assert SECRET not in captured.out + captured.err
 
 
-def test_demo_menu_rejects_empty_password(capsys):
-    with patch("builtins.input", side_effect=["4", "5"]), \
+def test_demo_is_not_run_for_empty_password(capsys):
+    with patch("builtins.input", side_effect=["1", "n", "4"]), \
             patch("getpass.getpass", side_effect=[""]):
         main.main()
-    assert "[ERROR]" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "[ERROR]" in out
+    assert "HASHING DEMONSTRATION" not in out
