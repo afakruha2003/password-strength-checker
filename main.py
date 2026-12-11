@@ -20,7 +20,7 @@ from utils.validators import (
     validate_yes_no,
 )
 
-MENU_OPTIONS = ("1", "2", "3", "4", "5")
+MENU_OPTIONS = ("1", "2", "3", "4")
 
 
 def evaluate_password(password: str) -> tuple[AnalysisResult, ScoreResult,list[str], list[str]]:
@@ -43,11 +43,11 @@ def _read_password() -> str | None:
         return None
 
 
-def _ask_another() -> bool:
-    """Ask whether to check another password; repeat until the answer is valid."""
+def _ask_yes_no(prompt: str) -> bool:
+    """Ask a y/n question until the answer is valid; interrupted input means 'no'."""
     while True:
         try:
-            answer = input("Check another password? (y/n): ")
+            answer = input(prompt)
         except (EOFError, KeyboardInterrupt):
             print()
             return False
@@ -57,8 +57,30 @@ def _ask_another() -> bool:
             print(terminal.format_error(str(error)))
 
 
+def _ask_hashing_demo() -> bool:
+    """Ask whether to run the hashing demo on the password just analyzed."""
+    return _ask_yes_no("Run the hashing demo on this password? (y/n): ")
+
+
+def _ask_another() -> bool:
+    """Ask whether to check another password."""
+    return _ask_yes_no("Check another password? (y/n): ")
+
+
+def _show_hashing_demo(password: str) -> None:
+    """Print the hashing demonstration for the password already analyzed."""
+    try:
+        print(build_demo_report(password))
+    except Exception:  # noqa: BLE001 - message must never expose the password
+        print(terminal.format_error("An unexpected error occurred while hashing."))
+
+
 def check_password_flow() -> None:
-    """Menu option 1: read, analyze, and report passwords until the user stops."""
+    """Menu option 1: read a password once, analyze it, and optionally hash it.
+
+    After the strength report the user may run the hashing demonstration on
+    the SAME password, so it is typed only once.
+    """
     print(terminal.format_privacy_notice())
     while True:
         password = _read_password()
@@ -73,26 +95,12 @@ def check_password_flow() -> None:
                 "An unexpected error occurred while analyzing the password."))
         else:
             print(terminal.format_results(analysis, score, warnings, suggestions))
+            if _ask_hashing_demo():
+                _show_hashing_demo(password)
         finally:
             password = ""  # drop our reference to the entered password
         if not _ask_another():
             return
-
-
-def hashing_demo_flow() -> None:
-    """Menu option 4: show how a password would be hashed for storage."""
-    password = _read_password()
-    if password is None:
-        return
-    try:
-        validate_password(password)
-        print(build_demo_report(password))
-    except ValidationError as error:
-        print(terminal.format_error(str(error)))
-    except Exception:  # noqa: BLE001 - never expose the password
-        print(terminal.format_error("An unexpected error occurred while hashing."))
-    finally:
-        password = ""
 
 
 def run_menu_loop() -> None:
@@ -115,8 +123,6 @@ def run_menu_loop() -> None:
             print(terminal.format_guide())
         elif choice == "3":
             print(terminal.format_about())
-        elif choice == "4":
-            hashing_demo_flow()
         else:
             break
     print(terminal.format_goodbye())
