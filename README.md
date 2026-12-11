@@ -13,17 +13,18 @@ It measures password strength, shows which security rules pass or fail, and prov
 - Warnings and suggestions generated only for failed rules
 - Local common-password and basic leet-variant checks
 - Optional terminal colors with `NO_COLOR` support
-- Interactive hashing demonstration using PBKDF2-HMAC-SHA256
+- Optional hashing demonstration (PBKDF2-HMAC-SHA256) offered after the strength report, on the same password
 - Password text is not displayed, stored in a file, or sent over the network
 - Input validation for passwords up to 128 characters
 
 ## Menu
 
-1. Check password strength
+1. Check password strength and run hashing demo
+   (after the report, the program asks "Run the hashing demo on this password? (y/n)";
+   `y` shows salt, PBKDF2, and plain SHA-256 differences for the same password)
 2. Show the password security guide
 3. Show project information
-4. Demonstrate salt, PBKDF2, and plain SHA-256 differences
-5. Exit
+4. Exit
 
 ## Installation and Usage
 
