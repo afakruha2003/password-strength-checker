@@ -16,12 +16,14 @@ It measures password strength, shows which security rules pass or fail, and prov
 - Optional hashing demonstration (PBKDF2-HMAC-SHA256) offered after the strength report, on the same password
 - Password text is not displayed, stored in a file, or sent over the network
 - Input validation for passwords up to 128 characters
+- Empty and whitespace-only input produce the same validation error. Spaces inside a passphrase count toward its length.
 
 ## Menu
 
 1. Check password strength and run hashing demo
    (after the report, the program asks "Run the hashing demo on this password? (y/n)";
    `y` shows salt, PBKDF2, and plain SHA-256 differences for the same password)
+   Enter the password once. After displaying the strength report, the program asks whether to run the hashing demonstration. Enter `y` to run it on the same password or `n` to skip it. The program then asks whether to check another password.
 2. Show the password security guide
 3. Show project information
 4. Exit
@@ -85,6 +87,19 @@ LICENSE
 - Passwords shorter than 8 characters are capped at 24 points
 - Passwords shorter than 10 characters are capped at 49 points
 - Passwords of 10 or 11 characters are capped at 69 points (Medium)
+- Passwords identified as common are capped at 20 points.
+
+The final score determines the rating.
+
+| Score | Rating |
+| --- | --- |
+| 0–24 | Very Weak |
+| 25–49 | Weak |
+| 50–69 | Medium |
+| 70–84 | Strong |
+| 85–100 | Very Strong |
+
+A password must be at least 12 characters long to qualify for Strong or Very Strong. The final score still depends on the other checks and applicable penalties and caps.
 
 The score is a heuristic estimate, not a guarantee of real-world password security.
 
