@@ -28,19 +28,18 @@ It measures password strength, shows which security rules pass or fail, and prov
 
 ## Installation and Usage
 
-Python 3.11 or later is required.
+Python 3.11 or later is required. From the project folder, run:
 
 ```powershell
-python -m venv venv
-venv\Scripts\activate
-python -m pip install -r requirements.txt
 python main.py
 ```
 
-Run tests with:
+The application uses the Python standard library. To install the test dependency and run the automated tests in PowerShell, use a virtual environment:
 
 ```powershell
-pytest -v
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
 ## Project Structure
@@ -79,7 +78,7 @@ The score is a heuristic estimate, not a guarantee of real-world password securi
 ## Hashing
 
 The hash demonstration uses PBKDF2-HMAC-SHA256 with 600,000 iterations.
-It uses `secrets` to generate salts and `hmac.compare_digest` for secure comparison.
+The demonstration uses `secrets` to generate random salts. The password verification helper uses `hmac.compare_digest` to compare derived values.
 Plain SHA-256 is shown only for comparison because it is unsalted and should not be used alone for production password storage.
 
 ## Privacy and Limitations
