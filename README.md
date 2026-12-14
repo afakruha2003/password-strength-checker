@@ -28,32 +28,31 @@ It measures password strength, shows which security rules pass or fail, and prov
 
 ## Installation and Usage
 
-Python 3.11 or later is required. From the project folder, run:
+Python 3.11 or later is required.
 
 ```powershell
+python -m venv venv
+venv\Scripts\activate
+python -m pip install -r requirements.txt
 python main.py
 ```
 
-The application uses the Python standard library. To run the automated tests, first create a virtual environment and install the test dependency from the project folder:
+Run tests with:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Then use either method in PowerShell.
-
-**Option 1. Activate the virtual environment and run pytest.**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
 pytest -v
 ```
 
-**Option 2. Run pytest with the virtual environment's Python directly.**
+### Additional PowerShell commands
+
+To run the application from the project folder, use `python main.py`. The application uses the Python standard library. The dependency in `requirements.txt` is used for automated testing.
+
+You can also install the test dependency and run pytest with the virtual environment's Python directly:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -v
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pytest -v
 ```
 
 ## Project Structure
@@ -92,7 +91,8 @@ The score is a heuristic estimate, not a guarantee of real-world password securi
 ## Hashing
 
 The hash demonstration uses PBKDF2-HMAC-SHA256 with 600,000 iterations.
-The demonstration uses `secrets` to generate random salts. The password verification helper uses `hmac.compare_digest` to compare derived values.
+It uses `secrets` to generate salts and `hmac.compare_digest` for secure comparison.
+The demonstration generates its salts with `secrets`. The separate password verification helper uses `hmac.compare_digest` to compare derived values.
 Plain SHA-256 is shown only for comparison because it is unsalted and should not be used alone for production password storage.
 
 ## Privacy and Limitations
