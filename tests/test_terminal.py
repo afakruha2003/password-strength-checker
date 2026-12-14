@@ -68,7 +68,11 @@ def test_menu_and_about_contents():
     assert "Hashing Demonstration" not in menu
     about = terminal.format_about()
     assert "Software Security and Cryptography" in about
-    for member in ("Member 1: Ruha", "Member 2: Sara", "Member 3: Yagmur"):
+    for member in (
+        "Member 1: Ruha Kabbani - rule-based password analysis and scoring",
+        "Member 2: Sara Ibrahem - console interface and application flow",
+        "Member 3: Yagmur Eksi - input validation, suggestions, and hashing demo",
+    ):
         assert member in about
 
 
