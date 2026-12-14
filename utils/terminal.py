@@ -238,10 +238,10 @@ def format_about() -> str:
         "Technologies:    Python standard library (re, string, getpass,",
         "                 dataclasses), pytest for testing, Git and GitHub",
         "",
-        "Team members:",
-        "  Member 1: Ruha - analysis and scoring",
-        "  Member 2: Sara - terminal interface and application flow",
-        "  Member 3: Yagmur - validation, suggestions, hashing demo, and testing",
+        "Team members and presentation roles:",
+        "  Member 1: Ruha Kabbani - rule-based password analysis and scoring",
+        "  Member 2: Sara Ibrahem - console interface and application flow",
+        "  Member 3: Yagmur Eksi - input validation, suggestions, and hashing demo",
         separator("="),
     ])
 
