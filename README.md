@@ -43,6 +43,18 @@ Run tests with:
 pytest -v
 ```
 
+### Additional PowerShell commands
+
+To run the application from the project folder, use `python main.py`. The application uses the Python standard library. The dependency in `requirements.txt` is used for automated testing.
+
+You can also install the test dependency and run pytest with the virtual environment's Python directly:
+
+```powershell
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pytest -v
+```
+
 ## Project Structure
 
 ```text
@@ -80,6 +92,7 @@ The score is a heuristic estimate, not a guarantee of real-world password securi
 
 The hash demonstration uses PBKDF2-HMAC-SHA256 with 600,000 iterations.
 It uses `secrets` to generate salts and `hmac.compare_digest` for secure comparison.
+The demonstration generates its salts with `secrets`. The separate password verification helper uses `hmac.compare_digest` to compare derived values.
 Plain SHA-256 is shown only for comparison because it is unsalted and should not be used alone for production password storage.
 
 ## Privacy and Limitations
