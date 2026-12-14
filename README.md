@@ -34,11 +34,25 @@ Python 3.11 or later is required. From the project folder, run:
 python main.py
 ```
 
-The application uses the Python standard library. To install the test dependency and run the automated tests in PowerShell, use a virtual environment:
+The application uses the Python standard library. To run the automated tests, first create a virtual environment and install the test dependency from the project folder:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Then use either method in PowerShell.
+
+**Option 1. Activate the virtual environment and run pytest.**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pytest -v
+```
+
+**Option 2. Run pytest with the virtual environment's Python directly.**
+
+```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
